@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dè Chop | Nigerian Food Delivery</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #fff7f0;
+      }
+
+      header {
+        background: #ff5a00;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 40px;
+        text-align: center;
+        background: #fff;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        background: #25d366;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+
+      .menu {
+        padding: 40px;
+      }
+
+      .food {
+        background: white;
+        padding: 20px;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Dè Chop</h1>
+      <p>Fresh Nigerian Meals Delivered to Your Doorstep</p>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome to Dè Chop</h1>
+
+      <p>Order delicious Nigerian meals and get them delivered fast.</p>
+
+      <button onclick="openWhatsApp('General Order')">
+        Order via WhatsApp
+      </button>
+    </section>
+
+    <section class="menu">
+      <h2>Popular Nigerian Meals</h2>
+
+      <div class="food">
+        <h3>Jollof Rice</h3>
+        <p>Smoky Nigerian party jollof rice.</p>
+        <button onclick="orderFood('Jollof Rice')">Order</button>
+      </div>
+
+      <div class="food">
+        <h3>Pounded Yam & Egusi Soup</h3>
+        <p>Classic Nigerian swallow with egusi soup.</p>
+        <button onclick="orderFood('Pounded Yam & Egusi Soup')">Order</button>
+      </div>
+
+      <div class="food">
+        <h3>Suya</h3>
+        <p>Spicy grilled Nigerian beef suya.</p>
+        <button onclick="orderFood('Suya')">Order</button>
+      </div>
+
+      <div class="food">
+        <h3>Amala & Gbegiri</h3>
+        <p>Traditional Yoruba amala with gbegiri.</p>
+        <button onclick="orderFood('Amala & Gbegiri')">Order</button>
+      </div>
+
+      <h2>Intercontinental Dishes</h2>
+
+      <div class="food">
+        <h3>Pizza</h3>
+        <button onclick="orderFood('Pizza')">Order</button>
+      </div>
+
+      <div class="food">
+        <h3>Spaghetti</h3>
+        <button onclick="orderFood('Spaghetti')">Order</button>
+      </div>
+
+      <div class="food">
+        <h3>Burger</h3>
+        <button onclick="orderFood('Burger')">Order</button>
+      </div>
+    </section>
+
+    <script>
+      function orderFood(food) {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(function (position) {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+
+            let mapLink = "https://maps.google.com/?q=" + lat + "," + lon;
+
+            let message =
+              "Hello, I want to order food from Dè Chop.%0A" +
+              "My order is: " +
+              food +
+              "%0A" +
+              "My location: " +
+              mapLink;
+
+            window.open("https://wa.me/2347070509959?text=" + message);
+          });
+        }
+      }
+
+      function openWhatsApp(order) {
+        let message = "Hello, I want to order food from Dè Chop.";
+
+        window.open("https://wa.me/2347070509959?text=" + message);
+      }
+    </script>
+  </body>
+</html>
